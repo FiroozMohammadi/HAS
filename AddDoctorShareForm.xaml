@@ -1,0 +1,153 @@
+﻿<Window x:Class="HMS.SaveData.Doctor.AddDoctorShareForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HMS.SaveData.Doctor"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF2596BE"
+         
+          WindowStyle="SingleBorderWindow"
+        StateChanged="Window_StateChanged"
+        Title="ثبت سهمیه" Height="600" Width="1100" KeyDown="Window_KeyDown" Loaded="Window_Loaded">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid FlowDirection="RightToLeft" Margin="10">
+
+        <Grid.RowDefinitions>
+
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="mainGrid" Grid.Row="0" >
+            <DataGrid x:Name="J_DataGrid"                 
+              FlowDirection="RightToLeft"
+              VirtualizingStackPanel.IsVirtualizing="True"
+              EnableRowVirtualization="True"
+              EnableColumnVirtualization="True"
+              CanUserSortColumns="False"
+              CanUserReorderColumns="False"
+              AutoGenerateColumns="False"
+              HorizontalGridLinesBrush="#FFC4DBE1"
+              AlternatingRowBackground="#FFC1EEF7"
+              RowHeight="35"
+              CanUserAddRows="False"
+              GridLinesVisibility="All"
+              ColumnHeaderHeight="30"
+              VerticalGridLinesBrush="#FFC4DBE1"
+              VerticalAlignment="Stretch"
+      
+               PreviewTextInput="J_DataGrid_PreviewTextInput"
+              HorizontalAlignment="Stretch"
+              ScrollViewer.CanContentScroll="True" LostFocus="J_DataGrid_LostFocus">
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="columnID" Width="0.6*" Visibility="Hidden">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="SectionID"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+                    
+                    <DataGridTextColumn Header="بخش" Width="0.6*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="SectionName"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="فیصدی داکتر" Width="0.6*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="Doctor%"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+
+                    <DataGridTextColumn Header="فیصدی شفاخانه" Width="0.6*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="Hospital%"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+
+                    <DataGridTextColumn Header="فیصدی بخش مربوطه" Width="0.6*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="Employee%"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+
+                    <DataGridTextColumn Header="فیصدی مصارف" Width="0.6*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="Masarif%"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="مجموعه فیصدی" Width="0.6*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="Total%"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+                    
+                </DataGrid.Columns>
+            </DataGrid>
+
+        </Grid>
+        <Button Margin="0,10,5,5" Grid.Row="1" ToolTip="(Ctrl+S) برای ذخیره کردن" x:Name="btnSave" Width="100" Style="{StaticResource ButtonStyleForm}" HorizontalAlignment="Left" Click="btnSave_Click" >
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Image/save_16x162.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                <TextBlock Text="ذخیره"/>
+            </StackPanel>
+        </Button>
+
+    </Grid>
+</Window>
+

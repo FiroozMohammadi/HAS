@@ -1,0 +1,278 @@
+﻿<Page x:Class="HMS.SaveData.Patient.ViewPattinetPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:HMS.SaveData.Patient"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      FlowDirection="RightToLeft" KeyDown="Page_KeyDown" Loaded="Page_Loaded">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+
+       </Grid.RowDefinitions>
+        <StackPanel Style="{StaticResource StackPanel}" Grid.Row="0">
+            <TextBlock Text="لیست مریضان" Style="{StaticResource TextBlockStyleTitle}" />
+        </StackPanel>
+        <Grid Grid.Row="1" Margin="5">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="0.5*"/>
+
+            </Grid.ColumnDefinitions>
+            <Button Name="btnAdd" Grid.Row="0" Grid.Column="0" Width="100" Style="{StaticResource ButtonStyleForm}" ToolTip="(Ctrl+O) برای باز کردن فورم" Margin="5,5,5,0" Click="btnAdd_Click">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/Image/add-document.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                    <TextBlock Text="جدید"/>
+                </StackPanel>
+            </Button>
+
+            <CheckBox Grid.Column="2" Margin="0,5,50,0" Focusable="False" FlowDirection="LeftToRight" Foreground="Black" x:Name="checkBoxPatient" HorizontalContentAlignment="Right" HorizontalAlignment="Right" Content="نمایش تمام مریضان" Style="{StaticResource CustomCheckButtonStyle}" Checked="checkBoxPatient_Checked" Unchecked="checkBoxPatient_Unchecked"/>
+
+            <TextBlock Grid.Column="3" Grid.Row="0" Margin="10,10,10,0" Text="جستجو" Style="{StaticResource TextBlockStyle}"/>
+            <TextBox Grid.Column="4" Grid.Row="0" Padding="5" Margin="5,5,5,0" Name="txtSearch" Style="{StaticResource TextBoxStyle}" TextAlignment="Left" TextChanged="txtSearch_TextChanged"/>
+
+        </Grid>
+        <!-- this the DataGrid -->
+        <Grid x:Name="mainGrid" Grid.Row="2" Margin="5">
+            <DataGrid x:Name="J_DataGrid"                 
+             FlowDirection="RightToLeft"
+             VirtualizingStackPanel.IsVirtualizing="True"
+             CanUserSortColumns="False"
+             CanUserReorderColumns="False"
+             AutoGenerateColumns="False"
+             HorizontalGridLinesBrush="#FFC4DBE1"
+             AlternatingRowBackground="#FFC1EEF7"
+             RowHeight="35"
+             GridLinesVisibility="All"
+             ColumnHeaderHeight="30"
+             VerticalGridLinesBrush="#FFC4DBE1"
+             VerticalAlignment="Stretch"
+             HorizontalAlignment="Stretch"
+             SelectionMode="Single"
+             SelectionUnit="FullRow"
+             ScrollViewer.CanContentScroll="True"
+             IsReadOnly="True"
+             MouseDoubleClick="J_DataGrid_MouseDoubleClick">
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="#" Width="80">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyleNumber"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGridNumber}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="ColumnNumber"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn x:Name="ColumnID" Header="PatientID" Width="80" Visibility="Hidden">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyleNumber"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGridNumber}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="PatientID"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+
+                    <DataGridTextColumn Header="نام مریض" Width="0.6*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="PName"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+
+                    <DataGridTextColumn Header="نام پدر" Width="0.6*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="FatherName"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="سن" Width="0.4*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="Age"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="جنسیت" Width="0.4*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="Gender"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="داکتر معالج" Width="0.8*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="Name"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+
+                    <DataGridTextColumn Header="شیفت" Width="0.3*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="DN"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="مبلغ دریافت" Width="0.5*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="TotalIncome"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="تاریخ پذیرش" Width="0.5*">
+                        <DataGridTextColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyle"/>
+                        </DataGridTextColumn.HeaderStyle>
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockStyleDataGrid}"/>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.Binding>
+                            <Binding Path="RegisterDate"/>
+                        </DataGridTextColumn.Binding>
+                    </DataGridTextColumn>
+
+
+                    <DataGridTemplateColumn x:Name="btnEdit" Header="ویرایش" Width="50">
+                        <DataGridTemplateColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyleNumber"/>
+                        </DataGridTemplateColumn.HeaderStyle>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button x:Name="btnEdit" Background="Transparent" BorderThickness="0" Cursor="Hand" ToolTip="ویرایش" Click="btnEdit_Click">
+                                    <Image Source="/Image/pen.png" Width="18" Height="18"/>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn x:Name="btnDelete" Header="حذف" Width="50">
+                        <DataGridTemplateColumn.HeaderStyle>
+                            <StaticResource ResourceKey="HeaderStyleNumber"/>
+                        </DataGridTemplateColumn.HeaderStyle>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button x:Name="btnDelete" Background="Transparent" BorderThickness="0" Cursor="Hand" ToolTip="حذف" Click="btnDelete_Click">
+                                    <Image Source="/Image/bin.png" Width="18" Height="18"/>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+            </DataGrid>
+
+        </Grid>
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="auto"/>
+
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Foreground="Red" Grid.Column="0" Margin="10,0,5,5" VerticalAlignment="Center"  Text="تعداد مریضان" Style="{StaticResource TextBlockStyle}"/>
+            <TextBlock Foreground="Red" Grid.Column="2" Margin="10,0,5,5" VerticalAlignment="Center"  Text="مجموعه دریافتی ها" Style="{StaticResource TextBlockStyle}"/>
+            <TextBox  IsReadOnly="True" Width="100" HorizontalAlignment="Left" x:Name="txtTotal" Grid.Column="1" Margin="5,0,5,5" Style="{StaticResource TextBoxStyle}" TextAlignment="Center"/>
+            <TextBox  IsReadOnly="True" Width="100" HorizontalAlignment="Left" x:Name="txtAmount" Grid.Column="3" Margin="5,0,5,5" Style="{StaticResource TextBoxStyle}" TextAlignment="Center"/>
+            <Grid Grid.Column="5" Margin="0,0,0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Margin="10,10,10,5" Text="تاریخ شروع" Style="{StaticResource TextBlockStyle}"/>
+                <TextBox Grid.Column="1" Name="txtSDay"  Margin="5,5,0,5" Style="{StaticResource TextBoxStyle}" TextAlignment="Center" PreviewTextInput="txtSDay_PreviewTextInput" LostFocus="txtSDay_LostFocus" />
+                <TextBox Grid.Column="2" Name="txtSMonth"  Margin="5,5,0,5" Style="{StaticResource TextBoxStyle}" TextAlignment="Center" PreviewTextInput="txtSMonth_PreviewTextInput" LostFocus="txtSMonth_LostFocus"/>
+                <TextBox Grid.Column="3" Name="txtSYear"  Margin="5,5,0,5" Style="{StaticResource TextBoxStyle}" TextAlignment="Center" PreviewTextInput="txtSYear_PreviewTextInput" LostFocus="txtSYear_LostFocus"/>
+
+                <TextBlock Grid.Column="5" Margin="0,10,10,5" Text="تاریخ ختم" Style="{StaticResource TextBlockStyle}"/>
+                <TextBox Grid.Column="6" Name="txtEDay"  Margin="5,5,0,5" Style="{StaticResource TextBoxStyle}" TextAlignment="Center" PreviewTextInput="txtEDay_PreviewTextInput" LostFocus="txtEDay_LostFocus"/>
+                <TextBox Grid.Column="7" Name="txtEMonth" Margin="5,5,0,5" Style="{StaticResource TextBoxStyle}" TextAlignment="Center" PreviewTextInput="txtEMonth_PreviewTextInput" LostFocus="txtEMonth_LostFocus"/>
+                <TextBox Grid.Column="8" Name="txtEYear"  Margin="5,5,0,5" Style="{StaticResource TextBoxStyle}" TextAlignment="Center" PreviewTextInput="txtEYear_PreviewTextInput" LostFocus="txtEYear_LostFocus"/>
+            </Grid>
+            <Button Name="btnSearch"  ToolTip="(Ctrl+Alt+S) جستجو اطلاعات" Grid.Column="6" Width="100" Style="{StaticResource ButtonStyleForm}" Margin="15,0,5,6" Click="btnSearch_Click">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/Image/search_16x16.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                    <TextBlock Text="جستجو"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+  
+</Page>
